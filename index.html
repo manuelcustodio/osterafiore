@@ -24,6 +24,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#menu">Menú</a>
         <a href="#nosotros">Nosotros</a>
+        <a href="#horarios">Horarios</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
@@ -84,24 +85,53 @@
       </div>
     </section>
 
-    <section class="seccion seccion-suave" id="contacto">
+    <section class="seccion seccion-suave" id="horarios">
       <div class="contenedor">
-        <p class="etiqueta">Visítanos</p>
-        <h2 class="titulo-seccion">Contacto</h2>
+        <p class="etiqueta">Planifica tu visita</p>
+        <h2 class="titulo-seccion">Horarios y ubicación</h2>
         <div class="rejilla-info">
           <article class="tarjeta-info">
-            <h3>Dirección</h3>
+            <h3>Horario</h3>
+            <p>Lunes a jueves<br>11:30 AM - 10:00 PM</p>
+            <p>Viernes y sábado<br>11:30 AM - 11:00 PM</p>
+            <p>Domingo<br>12:00 PM - 9:00 PM</p>
+          </article>
+          <article class="tarjeta-info">
+            <h3>Ubicación</h3>
             <p>Calle Los Jazmines No. 27, Gazcue<br>Distrito Nacional, Santo Domingo<br>República Dominicana</p>
+            <p><a class="enlace" href="https://maps.google.com/?q=Gazcue+Distrito+Nacional+Santo+Domingo" target="_blank" rel="noopener noreferrer">Ver zona en Google Maps</a></p>
           </article>
           <article class="tarjeta-info">
-            <h3>Teléfono y correo</h3>
-            <p>(809) 555-1842<br>hola@osteriafiore.com</p>
-          </article>
-          <article class="tarjeta-info">
-            <h3>Redes</h3>
-            <p>@osteriafiore<br>facebook.com/osteriafiore</p>
+            <h3>Contacto</h3>
+            <p>(809) 555-1842<br>hola@osteriafiore.com<br>@osteriafiore</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <div class="contenedor bloque-contacto">
+        <div>
+          <p class="etiqueta">Escríbenos</p>
+          <h2 class="titulo-seccion">Contacto</h2>
+          <p>Si tienes una pregunta sobre el menú o un pedido, deja tu mensaje. Este formulario es una demostración y no envía datos a un servidor.</p>
+        </div>
+        <form class="formulario" id="formulario-contacto" novalidate>
+          <div class="campo">
+            <label for="contacto-nombre">Nombre</label>
+            <input id="contacto-nombre" name="nombre" type="text" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="contacto-correo">Correo</label>
+            <input id="contacto-correo" name="correo" type="email" autocomplete="email">
+          </div>
+          <div class="campo">
+            <label for="contacto-mensaje">Mensaje</label>
+            <textarea id="contacto-mensaje" name="mensaje" rows="4"></textarea>
+          </div>
+          <p class="mensaje" id="mensaje-contacto" hidden></p>
+          <button class="boton boton-principal" type="submit">Enviar mensaje</button>
+        </form>
       </div>
     </section>
   </main>
@@ -116,13 +146,47 @@
   <div class="fondo-carrito" id="fondo-carrito"></div>
   <aside class="panel-carrito" id="panel-carrito" aria-label="Carrito de pedidos">
     <div class="panel-encabezado">
-      <h2>Tu carrito</h2>
+      <h2>Tu pedido</h2>
       <button class="boton-cerrar" type="button" aria-label="Cerrar carrito">&times;</button>
     </div>
     <div class="lista-carrito" id="lista-carrito"></div>
     <div class="panel-total">
       <p>Total: <strong id="total-carrito">RD$0</strong></p>
+      <button class="boton boton-secundario" type="button" id="boton-vaciar">Vaciar carrito</button>
     </div>
+
+    <form class="formulario formulario-pedido" id="formulario-pedido" novalidate>
+      <h3>Datos del pedido</h3>
+      <fieldset>
+        <legend>Modalidad</legend>
+        <label class="opcion">
+          <input type="radio" name="modalidad" value="recoger" checked>
+          Recoger en el restaurante
+        </label>
+        <label class="opcion">
+          <input type="radio" name="modalidad" value="domicilio">
+          Entrega a domicilio
+        </label>
+      </fieldset>
+      <div class="campo">
+        <label for="pedido-nombre">Nombre</label>
+        <input id="pedido-nombre" name="nombre" type="text" autocomplete="name">
+      </div>
+      <div class="campo">
+        <label for="pedido-telefono">Teléfono</label>
+        <input id="pedido-telefono" name="telefono" type="tel" autocomplete="tel">
+      </div>
+      <div class="campo campo-domicilio" hidden>
+        <label for="pedido-direccion">Dirección</label>
+        <input id="pedido-direccion" name="direccion" type="text" autocomplete="street-address">
+      </div>
+      <div class="campo campo-domicilio" hidden>
+        <label for="pedido-sector">Sector</label>
+        <input id="pedido-sector" name="sector" type="text">
+      </div>
+      <p class="mensaje" id="mensaje-pedido" hidden></p>
+      <button class="boton boton-principal" type="submit">Confirmar pedido</button>
+    </form>
   </aside>
 
   <script src="js/script.js"></script>

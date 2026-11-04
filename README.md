@@ -6,13 +6,14 @@ Osteria Fiore
 
 ## Descripción
 
-MVP universitario de la página web de un restaurante italiano ficticio ubicado en el Distrito Nacional, Santo Domingo. En esta primera etapa el visitante puede conocer el negocio, consultar el menú, filtrar platos y comenzar un pedido desde el carrito.
+MVP universitario de la página web de un restaurante italiano ficticio ubicado en el Distrito Nacional, Santo Domingo. En esta etapa intermedia el visitante puede armar un pedido completo, elegir recoger o delivery y dejar un mensaje de contacto.
 
 ## Tecnologías
 
 - HTML5
 - CSS3
 - JavaScript Vanilla
+- localStorage
 
 ## Ejecución
 
@@ -20,15 +21,16 @@ Abrir el archivo `index.html` en un navegador. No es necesario instalar nada ni 
 
 ## Funcionalidades
 
-- Página principal con encabezado, navegación, hero y sección sobre nosotros
-- Menú con categorías: Entradas, Pastas, Pizzas, Postres y Bebidas
-- Filtro de productos sin recargar la página
-- Platos destacados
-- Agregar productos al carrito
-- Cálculo básico del total
-- Diseño inicial y versión responsive básica
-- Información de contacto visible
+- Todo lo incluido en la Etapa 1
+- Carrito completo: aumentar, disminuir, eliminar y vaciar
+- Persistencia del carrito con localStorage
+- Checkout con recoger en restaurante o entrega a domicilio
+- Formulario del cliente con validaciones
+- Cálculo final del total
+- Horarios y ubicación
+- Formulario de contacto simulado
+- Mensajes de error y de éxito
 
 ## Cambios
 
-Esta es la etapa inicial del proyecto. No hay una etapa anterior.
+Se partió del código de la Etapa 1. Se completó el carrito, se guardó en localStorage, se agregó el flujo de pedido con validaciones y se incorporaron horarios, ubicación y contacto.

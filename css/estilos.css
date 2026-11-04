@@ -208,6 +208,36 @@ textarea {
   background: var(--vino-oscuro);
 }
 
+.boton-secundario {
+  background: transparent;
+  color: var(--vino);
+  border: 1px solid var(--vino);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+}
+
+.boton-cantidad {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--linea);
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.boton-eliminar {
+  border: none;
+  background: transparent;
+  color: var(--vino);
+  cursor: pointer;
+  padding: 0;
+}
+
+.enlace {
+  color: var(--vino);
+  text-decoration: underline;
+}
+
 .seccion {
   padding: 4rem 0;
 }
@@ -403,11 +433,83 @@ textarea {
 }
 
 .item-carrito {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 0.8rem;
   padding: 0.7rem 0;
   border-bottom: 1px solid var(--linea);
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.panel-total {
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.formulario-pedido {
+  padding: 1rem 1.1rem 1.4rem;
+  border-top: 1px solid var(--linea);
+  overflow: auto;
+}
+
+.campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: #fff;
+}
+
+fieldset {
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+}
+
+.opcion {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.mensaje {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+}
+
+.mensaje.error {
+  background: #f8e4e0;
+  color: #7a2e2e;
+}
+
+.mensaje.exito {
+  background: #e7efe4;
+  color: #355334;
+}
+
+.bloque-contacto {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
 }
 
 .vacio {
@@ -437,6 +539,7 @@ textarea {
   }
 
   .bloque-nosotros,
+  .bloque-contacto,
   .rejilla-info,
   .pie-interno {
     grid-template-columns: 1fr;

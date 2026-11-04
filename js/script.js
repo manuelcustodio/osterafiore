@@ -163,11 +163,16 @@ const productos = [
   }
 ];
 
-let carrito = [];
+// Recuperamos el carrito para conservarlo después de cerrar o actualizar la página.
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 let categoriaActual = "Todos";
 
 function formatearPrecio(valor) {
   return "RD$" + valor;
+}
+
+function guardarCarrito() {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 function buscarProducto(id) {
@@ -272,6 +277,36 @@ function agregarAlCarrito(id) {
   abrirCarrito();
 }
 
+function cambiarCantidad(id, cambio) {
+  for (let i = 0; i < carrito.length; i++) {
+    if (carrito[i].id === id) {
+      carrito[i].cantidad += cambio;
+      if (carrito[i].cantidad <= 0) {
+        carrito.splice(i, 1);
+      }
+      break;
+    }
+  }
+
+  actualizarCarrito();
+}
+
+function eliminarDelCarrito(id) {
+  const nuevoCarrito = [];
+  for (let i = 0; i < carrito.length; i++) {
+    if (carrito[i].id !== id) {
+      nuevoCarrito.push(carrito[i]);
+    }
+  }
+  carrito = nuevoCarrito;
+  actualizarCarrito();
+}
+
+function vaciarCarrito() {
+  carrito = [];
+  actualizarCarrito();
+}
+
 function calcularTotal() {
   let total = 0;
   for (let i = 0; i < carrito.length; i++) {
@@ -286,6 +321,8 @@ function actualizarCarrito() {
   const contador = document.getElementById("contador-carrito");
   let html = "";
   let unidades = 0;
+
+  guardarCarrito();
 
   if (carrito.length === 0) {
     lista.innerHTML = '<p class="vacio">Tu carrito está vacío.</p>';
@@ -302,11 +339,16 @@ function actualizarCarrito() {
       '<div class="item-carrito">' +
         "<div>" +
           "<strong>" + item.nombre + "</strong>" +
-          "<p>Cantidad: " + item.cantidad + "</p>" +
+          "<p>Precio: " + formatearPrecio(item.precio) + "</p>" +
+          "<p>Subtotal: " + formatearPrecio(subtotal) + "</p>" +
         "</div>" +
         "<div>" +
-          "<p>" + formatearPrecio(item.precio) + "</p>" +
-          "<p>Subtotal: " + formatearPrecio(subtotal) + "</p>" +
+          '<div class="controles-cantidad">' +
+            '<button class="boton-cantidad" type="button" data-menos="' + item.id + '" aria-label="Disminuir cantidad">-</button>' +
+            "<span>" + item.cantidad + "</span>" +
+            '<button class="boton-cantidad" type="button" data-mas="' + item.id + '" aria-label="Aumentar cantidad">+</button>' +
+          "</div>" +
+          '<button class="boton-eliminar" type="button" data-eliminar="' + item.id + '">Eliminar</button>' +
         "</div>" +
       "</div>";
   }
@@ -314,6 +356,109 @@ function actualizarCarrito() {
   lista.innerHTML = html;
   total.textContent = formatearPrecio(calcularTotal());
   contador.textContent = String(unidades);
+}
+
+function mostrarMensaje(id, texto, tipo) {
+  const mensaje = document.getElementById(id);
+  mensaje.hidden = false;
+  mensaje.className = "mensaje " + tipo;
+  mensaje.textContent = texto;
+}
+
+function obtenerModalidad() {
+  const opciones = document.querySelectorAll('input[name="modalidad"]');
+  for (let i = 0; i < opciones.length; i++) {
+    if (opciones[i].checked) {
+      return opciones[i].value;
+    }
+  }
+  return "recoger";
+}
+
+function actualizarCamposDomicilio() {
+  const esDomicilio = obtenerModalidad() === "domicilio";
+  const campos = document.querySelectorAll(".campo-domicilio");
+  for (let i = 0; i < campos.length; i++) {
+    campos[i].hidden = !esDomicilio;
+  }
+}
+
+function validarPedido() {
+  const nombre = document.getElementById("pedido-nombre").value.trim();
+  const telefono = document.getElementById("pedido-telefono").value.trim();
+  const direccion = document.getElementById("pedido-direccion").value.trim();
+  const sector = document.getElementById("pedido-sector").value.trim();
+  const modalidad = obtenerModalidad();
+
+  if (carrito.length === 0) {
+    mostrarMensaje("mensaje-pedido", "Agrega al menos un producto al carrito.", "error");
+    return false;
+  }
+
+  if (nombre === "") {
+    mostrarMensaje("mensaje-pedido", "Por favor, completa tu nombre.", "error");
+    return false;
+  }
+
+  if (telefono === "") {
+    mostrarMensaje("mensaje-pedido", "Por favor, completa tu teléfono.", "error");
+    return false;
+  }
+
+  if (modalidad === "domicilio" && direccion === "") {
+    mostrarMensaje("mensaje-pedido", "Por favor, completa tu dirección para la entrega.", "error");
+    return false;
+  }
+
+  if (modalidad === "domicilio" && sector === "") {
+    mostrarMensaje("mensaje-pedido", "Por favor, indica el sector de entrega.", "error");
+    return false;
+  }
+
+  return true;
+}
+
+function confirmarPedido(evento) {
+  evento.preventDefault();
+
+  if (!validarPedido()) {
+    return;
+  }
+
+  const nombre = document.getElementById("pedido-nombre").value.trim();
+  const modalidad = obtenerModalidad() === "domicilio" ? "entrega a domicilio" : "recoger en el restaurante";
+
+  mostrarMensaje(
+    "mensaje-pedido",
+    "Pedido registrado para " + nombre + ". Modalidad: " + modalidad + ". Total: " + formatearPrecio(calcularTotal()) + ".",
+    "exito"
+  );
+}
+
+function validarContacto(evento) {
+  evento.preventDefault();
+
+  const nombre = document.getElementById("contacto-nombre").value.trim();
+  const correo = document.getElementById("contacto-correo").value.trim();
+  const mensaje = document.getElementById("contacto-mensaje").value.trim();
+
+  if (nombre === "") {
+    mostrarMensaje("mensaje-contacto", "Por favor, completa tu nombre.", "error");
+    return;
+  }
+
+  if (correo === "" || correo.indexOf("@") === -1) {
+    mostrarMensaje("mensaje-contacto", "Por favor, escribe un correo válido.", "error");
+    return;
+  }
+
+  if (mensaje === "") {
+    mostrarMensaje("mensaje-contacto", "Por favor, escribe tu mensaje.", "error");
+    return;
+  }
+
+  mostrarMensaje("mensaje-contacto", "Gracias por contactarnos. Hemos recibido tu mensaje.", "exito");
+  document.getElementById("formulario-contacto").reset();
 }
 
 function abrirCarrito() {
@@ -351,18 +496,41 @@ function prepararEventos() {
   }
 
   document.body.addEventListener("click", function (evento) {
-    const boton = evento.target.closest("[data-agregar]");
-    if (boton) {
-      agregarAlCarrito(Number(boton.getAttribute("data-agregar")));
+    const agregar = evento.target.closest("[data-agregar]");
+    const mas = evento.target.closest("[data-mas]");
+    const menos = evento.target.closest("[data-menos]");
+    const eliminar = evento.target.closest("[data-eliminar]");
+
+    if (agregar) {
+      agregarAlCarrito(Number(agregar.getAttribute("data-agregar")));
+    }
+    if (mas) {
+      cambiarCantidad(Number(mas.getAttribute("data-mas")), 1);
+    }
+    if (menos) {
+      cambiarCantidad(Number(menos.getAttribute("data-menos")), -1);
+    }
+    if (eliminar) {
+      eliminarDelCarrito(Number(eliminar.getAttribute("data-eliminar")));
     }
   });
 
   document.querySelector(".boton-carrito").addEventListener("click", abrirCarrito);
   document.querySelector(".boton-cerrar").addEventListener("click", cerrarCarrito);
   document.getElementById("fondo-carrito").addEventListener("click", cerrarCarrito);
+  document.getElementById("boton-vaciar").addEventListener("click", vaciarCarrito);
+
+  const opcionesModalidad = document.querySelectorAll('input[name="modalidad"]');
+  for (let i = 0; i < opcionesModalidad.length; i++) {
+    opcionesModalidad[i].addEventListener("change", actualizarCamposDomicilio);
+  }
+
+  document.getElementById("formulario-pedido").addEventListener("submit", confirmarPedido);
+  document.getElementById("formulario-contacto").addEventListener("submit", validarContacto);
 }
 
 mostrarDestacados();
 mostrarProductos(productos);
 actualizarCarrito();
+actualizarCamposDomicilio();
 prepararEventos();
