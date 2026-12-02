@@ -1,0 +1,18 @@
+{
+  "name": "osteriafiore-mvp",
+  "version": "1.0.0",
+  "description": "Osteria Fiore — pedidos en línea listos para Vercel",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js",
+    "init-db": "node db/inicializar.js",
+    "vercel-dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "express": "^4.21.2"
+  }
+}
