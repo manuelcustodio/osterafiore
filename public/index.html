@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osteria Fiore | Santo Domingo</title>
+  <meta name="description" content="La verdadera osteria italiana en Santo Domingo. Pasta artesanal, horno de piedra y una experiencia memorable.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="encabezado" id="encabezado">
+    <div class="contenedor encabezado-interno">
+      <a class="logo" href="#inicio">Osteria Fiore</a>
+
+      <button class="boton-navegacion" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navegacion" id="navegacion">
+        <a href="#menu">Menú</a>
+        <a href="#carta">Carta</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#nosotros">Nosotros</a>
+      </nav>
+
+      <div class="acciones-encabezado">
+        <button class="boton-pedido" type="button" id="abrir-pedido" aria-label="Ver pedido">
+          Pedido <span id="contador-carrito">0</span>
+        </button>
+        <a class="boton boton-reservar" href="#reservas">Reservar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="heroe" id="inicio">
+      <div class="heroe-medio" id="heroe-parallax">
+        <img src="img/hero.jpg" alt="Ambiente nocturno de Osteria Fiore">
+      </div>
+      <div class="heroe-overlay"></div>
+      <div class="contenedor heroe-contenido">
+        <p class="eyebrow animar-entrada">Santo Domingo · Italian Dining</p>
+        <h1 class="animar-entrada demora-1">La verdadera Osteria italiana.</h1>
+        <p class="heroe-texto animar-entrada demora-2">Pasta artesanal, horno de piedra y una experiencia que convierte una cena en una ocasión especial.</p>
+        <div class="heroe-acciones animar-entrada demora-3">
+          <a class="boton boton-primario" href="#reservas">Reservar mesa</a>
+          <a class="boton boton-secundario-claro" href="#carta">Explorar menú</a>
+        </div>
+      </div>
+      <a class="indicador-scroll" href="#editorial" aria-label="Desplazarse">
+        <span></span>
+      </a>
+    </section>
+
+    <section class="seccion editorial" id="editorial">
+      <div class="contenedor editorial-grid revelar">
+        <div class="editorial-texto">
+          <p class="eyebrow">La casa</p>
+          <h2>Tradición italiana, reinterpretada.</h2>
+          <p>Importamos ingredientes esenciales de Italia y los trabajamos con el ritmo de una cocina artesanal: masa hecha a mano, fuego paciente y recetas que han pasado de generación en generación.</p>
+          <p>En Osteria Fiore no buscamos impresionar con exceso. Buscamos precisión, sabor y la calidez de una mesa bien puesta en el corazón de Santo Domingo.</p>
+        </div>
+        <figure class="editorial-imagen">
+          <img src="img/editorial.jpg" alt="Pasta fresca preparada a mano">
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion" id="menu">
+      <div class="contenedor revelar">
+        <div class="cabecera-seccion">
+          <div>
+            <p class="eyebrow">Selección</p>
+            <h2>Lo esencial de la carta</h2>
+          </div>
+          <a class="enlace-texto" href="#carta">Ver carta completa</a>
+        </div>
+        <div class="rejilla-menu" id="lista-destacados"></div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-crema" id="carta">
+      <div class="contenedor revelar">
+        <p class="eyebrow">Carta</p>
+        <h2>Menú</h2>
+        <p class="texto-intro">Una selección cuidada. Cada plato, pensado para disfrutar sin prisa.</p>
+
+        <div class="campo-busqueda">
+          <label class="sr-only" for="buscar-producto">Buscar</label>
+          <input id="buscar-producto" type="search" placeholder="Buscar un plato">
+        </div>
+
+        <div class="filtros" role="group" aria-label="Categorías">
+          <button class="boton-filtro activo" type="button" data-categoria="Todos">Todos</button>
+          <button class="boton-filtro" type="button" data-categoria="Antipasti">Antipasti</button>
+          <button class="boton-filtro" type="button" data-categoria="Pasta">Pasta</button>
+          <button class="boton-filtro" type="button" data-categoria="Pizza">Pizza</button>
+          <button class="boton-filtro" type="button" data-categoria="Dolci">Dolci</button>
+          <button class="boton-filtro" type="button" data-categoria="Vinos">Vinos</button>
+        </div>
+
+        <div class="rejilla-menu" id="lista-productos"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="experiencia">
+      <div class="contenedor revelar">
+        <p class="eyebrow">La experiencia</p>
+        <h2>Detalles que se sienten</h2>
+        <div class="rejilla-experiencia">
+          <article class="tarjeta-experiencia">
+            <svg class="icono-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34c8-14 24-14 32 0M12 20c4-6 20-6 24 0M24 10v4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <h3>Pasta artesanal</h3>
+            <p>Masas frescas elaboradas cada día, cocidas al punto exacto y servidas en su momento.</p>
+          </article>
+          <article class="tarjeta-experiencia">
+            <svg class="icono-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 38V16c0-6 12-6 12 0v22M16 38h16M24 8v4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <h3>Selección de vinos</h3>
+            <p>Una carta íntima de Italia: tintos, blancos y burbujas pensados para acompañar cada plato.</p>
+          </article>
+          <article class="tarjeta-experiencia">
+            <svg class="icono-linea" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 36h28M14 36V18l10-8 10 8v18M20 36v-8h8v8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <h3>Ambiente exclusivo</h3>
+            <p>Luz baja, mesa serena y el ritmo pausado de una osteria contemporánea.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-chef" id="nosotros">
+      <div class="contenedor chef-grid revelar">
+        <figure class="chef-imagen">
+          <img src="img/chef.jpg" alt="Chef de Osteria Fiore">
+        </figure>
+        <div class="chef-texto">
+          <p class="eyebrow">Cocina</p>
+          <h2>Una cocina con oficio, no con ruido.</h2>
+          <p>Nuestro equipo cocina con disciplina italiana y sensibilidad caribeña: fuego controlado, producto honesto y respeto por el tiempo que cada plato necesita.</p>
+          <p>El resultado es una mesa que se siente íntima, generosa y memorable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-crema" id="testimonios">
+      <div class="contenedor revelar">
+        <p class="eyebrow">Voces</p>
+        <h2>Lo que se dice en la mesa</h2>
+        <div class="rejilla-testimonios">
+          <blockquote class="tarjeta-testimonio">
+            <span class="comilla" aria-hidden="true">“</span>
+            <p>La carbonara más precisa que he comido fuera de Roma. El servicio es discreto y impecable.</p>
+            <footer>— Camila R.</footer>
+          </blockquote>
+          <blockquote class="tarjeta-testimonio">
+            <span class="comilla" aria-hidden="true">“</span>
+            <p>Una cena que se siente ocasión. Luz, ritmo y platos que no intentan impresionar: simplemente conquistan.</p>
+            <footer>— Andrés M.</footer>
+          </blockquote>
+          <blockquote class="tarjeta-testimonio">
+            <span class="comilla" aria-hidden="true">“</span>
+            <p>Reservamos para un aniversario. Desde el primer vino hasta el tiramisú, todo estuvo en su lugar.</p>
+            <footer>— Elena &amp; Paulo</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion-reservas" id="reservas">
+      <div class="reservas-fondo">
+        <img src="img/reservas.jpg" alt="">
+      </div>
+      <div class="contenedor reservas-panel revelar">
+        <div>
+          <p class="eyebrow claro">Reservas</p>
+          <h2>Reserve una experiencia.</h2>
+          <p>Mesas limitadas. Le recomendamos reservar con anticipación para garantizar su horario preferido.</p>
+          <ul class="lista-reservas">
+            <li>Gazcue, Distrito Nacional</li>
+            <li>Martes a domingo</li>
+            <li>(809) 555-1842</li>
+          </ul>
+        </div>
+        <form class="formulario formulario-oscuro" id="formulario-reserva" novalidate>
+          <div class="campo">
+            <label for="reserva-nombre">Nombre</label>
+            <input id="reserva-nombre" type="text" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="reserva-telefono">Teléfono</label>
+            <input id="reserva-telefono" type="tel" autocomplete="tel">
+          </div>
+          <div class="fila-dos">
+            <div class="campo">
+              <label for="reserva-fecha">Fecha</label>
+              <input id="reserva-fecha" type="date">
+            </div>
+            <div class="campo">
+              <label for="reserva-hora">Hora</label>
+              <input id="reserva-hora" type="time">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="reserva-personas">Personas</label>
+            <select id="reserva-personas">
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <p class="mensaje" id="mensaje-reserva" hidden></p>
+          <button class="boton boton-oro" type="submit">Confirmar reserva</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion" id="contacto">
+      <div class="contenedor contacto-grid revelar">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2>Estamos a su disposición</h2>
+          <p>Para eventos privados, consultas de la carta o un mensaje breve, escríbanos.</p>
+        </div>
+        <form class="formulario" id="formulario-contacto" novalidate>
+          <div class="campo">
+            <label for="contacto-nombre">Nombre</label>
+            <input id="contacto-nombre" type="text" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="contacto-correo">Correo</label>
+            <input id="contacto-correo" type="email" autocomplete="email">
+          </div>
+          <div class="campo">
+            <label for="contacto-mensaje">Mensaje</label>
+            <textarea id="contacto-mensaje" rows="4"></textarea>
+          </div>
+          <p class="mensaje" id="mensaje-contacto" hidden></p>
+          <button class="boton boton-primario" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="seccion seccion-crema fina" id="seguimiento">
+      <div class="contenedor seguimiento-grid revelar">
+        <div>
+          <p class="eyebrow">Pedidos</p>
+          <h2>Consulte su orden</h2>
+          <p>Si ordenó en línea, ingrese el número de confirmación.</p>
+        </div>
+        <form class="formulario" id="formulario-seguimiento" novalidate>
+          <div class="campo">
+            <label for="numero-seguimiento">Número de pedido</label>
+            <input id="numero-seguimiento" type="text" placeholder="4821">
+          </div>
+          <button class="boton boton-linea" type="submit">Consultar</button>
+          <div id="resultado-seguimiento" class="resultado-seguimiento" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-superior">
+        <div>
+          <a class="logo" href="#inicio">Osteria Fiore</a>
+          <p class="pie-lema">Italian dining in Santo Domingo</p>
+        </div>
+        <div class="pie-cols">
+          <div>
+            <h3>Dirección</h3>
+            <p>Calle Los Jazmines No. 27<br>Gazcue, Distrito Nacional</p>
+          </div>
+          <div>
+            <h3>Horario</h3>
+            <p>Mar–Jue 12:00–22:00<br>Vie–Sáb 12:00–23:00<br>Dom 12:00–21:00</p>
+          </div>
+          <div>
+            <h3>Contacto</h3>
+            <p>(809) 555-1842<br>hola@osteriafiore.com</p>
+            <p class="redes"><a href="#">Instagram</a> · <a href="#">Facebook</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="pie-inferior">
+        <p>© Osteria Fiore</p>
+        <p>Santo Domingo, República Dominicana</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fondo-panel" id="fondo-carrito"></div>
+  <aside class="panel-pedido" id="panel-carrito" aria-label="Su pedido">
+    <div class="panel-encabezado">
+      <h2>Su pedido</h2>
+      <button class="boton-cerrar" type="button" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="lista-carrito" id="lista-carrito"></div>
+    <div class="panel-total">
+      <span>Total</span>
+      <strong id="total-carrito">RD$0</strong>
+    </div>
+    <button class="boton boton-linea ancho" type="button" id="boton-vaciar">Vaciar</button>
+
+    <form class="formulario formulario-pedido" id="formulario-pedido" novalidate>
+      <h3>Datos</h3>
+      <fieldset>
+        <legend>Modalidad</legend>
+        <label class="opcion"><input type="radio" name="modalidad" value="recoger" checked> Recoger</label>
+        <label class="opcion"><input type="radio" name="modalidad" value="domicilio"> A domicilio</label>
+      </fieldset>
+      <div class="campo">
+        <label for="pedido-nombre">Nombre</label>
+        <input id="pedido-nombre" type="text">
+      </div>
+      <div class="campo">
+        <label for="pedido-telefono">Teléfono</label>
+        <input id="pedido-telefono" type="tel">
+      </div>
+      <div class="campo campo-domicilio" hidden>
+        <label for="pedido-direccion">Dirección</label>
+        <input id="pedido-direccion" type="text">
+      </div>
+      <div class="campo campo-domicilio" hidden>
+        <label for="pedido-sector">Sector</label>
+        <input id="pedido-sector" type="text">
+      </div>
+
+      <h3>Pago</h3>
+      <div class="campo">
+        <label for="pago-numero">Tarjeta</label>
+        <input id="pago-numero" type="text" inputmode="numeric" autocomplete="cc-number">
+      </div>
+      <div class="campo">
+        <label for="pago-nombre">Nombre en la tarjeta</label>
+        <input id="pago-nombre" type="text" autocomplete="cc-name">
+      </div>
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="pago-vencimiento">Vence</label>
+          <input id="pago-vencimiento" type="text" placeholder="MM/AA" autocomplete="cc-exp">
+        </div>
+        <div class="campo">
+          <label for="pago-cvv">CVV</label>
+          <input id="pago-cvv" type="password" maxlength="4" autocomplete="cc-csc">
+        </div>
+      </div>
+      <p class="mensaje" id="mensaje-pedido" hidden></p>
+      <button class="boton boton-primario ancho" type="submit" id="boton-pagar">Confirmar y pagar</button>
+    </form>
+  </aside>
+
+  <div class="fondo-panel" id="fondo-modal"></div>
+  <div class="modal" id="modal-detalle" role="dialog" aria-modal="true" hidden>
+    <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+    <img id="detalle-imagen" alt="">
+    <h2 id="detalle-titulo"></h2>
+    <p id="detalle-descripcion"></p>
+    <p class="precio" id="detalle-precio"></p>
+    <button class="boton boton-primario" type="button" id="detalle-agregar">Agregar al pedido</button>
+  </div>
+
+  <div class="modal" id="modal-confirmacion" role="dialog" aria-modal="true" hidden>
+    <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+    <p class="eyebrow">Confirmado</p>
+    <h2 id="confirmacion-titulo">Grazie</h2>
+    <div id="confirmacion-contenido"></div>
+    <button class="boton boton-primario" type="button" data-cerrar-modal>Continuar</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
